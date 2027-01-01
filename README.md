@@ -48,32 +48,9 @@ Mnemosyne flips that around: **you own the memory server**, and AI tools connect
 
 Every write, update, and deletion passes through local governance gates before touching your database or Markdown exports:
 
-```mermaid
-flowchart TD
-    AI["AI Client (MCP · REST · CLI · Web UI)"]
-
-    AI -->|"1. Save"| S1["Privacy Mode & ACL Check"]
-    S1 --> S2["Secret Guard & Deduplication"]
-    S2 --> S3{"Trusted client &<br/>explicit fact?"}
-    S3 -->|"No (inferred / untrusted)"| S_Q["Pending Approval Queue<br/>(hidden until you approve)"]
-    S_Q -->|"You approve"| STORE
-    S3 -->|"Yes"| STORE
-
-    AI -->|"2. Update"| U1["Privacy Mode, ACL & Secret Guard"]
-    U1 --> U2{"Version matches<br/>expected_version?"}
-    U2 -->|"No"| U_ERR["Rejected: Version Conflict<br/>(prevents silent overwrites)"]
-    U2 -->|"Yes"| U3["Bump version + save<br/>history in memory_versions"]
-    U3 --> STORE
-
-    AI -->|"3. Delete"| D1["Privacy Mode & ACL Check"]
-    D1 --> D2{"Owner or<br/>can_delete?"}
-    D2 -->|"No"| D_Q["Pending Forget Queue<br/>(waits for your approval)"]
-    D_Q -->|"You approve"| SCRUB
-    D2 -->|"Yes"| SCRUB["Cascading Scrub<br/>erase record, history, FTS5,<br/>vectors, relations & log text"]
-
-    STORE[("Local Storage (~/.mnemosyne)<br/>SQLite WAL · FTS5 · Optional Ollama Vectors<br/>Auto-Synced Markdown Mirror")]
-    SCRUB -->|"Remove & re-sync"| STORE
-```
+<p align="center">
+  <img src="assets/workflow.svg" alt="Mnemosyne memory lifecycle workflow: Enter, Update, and Delete" width="100%" />
+</p>
 
 | Action | What happens under the hood |
 | --- | --- |

@@ -1,0 +1,278 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 676" width="1060" height="676" role="img" aria-labelledby="title desc">
+  <title id="title">Mnemosyne Memory Lifecycle Workflow</title>
+  <desc id="desc">Flowchart showing how memories are entered, updated, and deleted through Privacy Mode, Client ACL, Secret Guard, Approvals, Optimistic Locking, and Cascading Scrub into local SQLite, FTS5, optional Ollama vectors, and Markdown exports.</desc>
+
+  <defs>
+    <style>
+      .f { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .title { font-size: 14px; font-weight: 700; fill: #F0F6FC; }
+      .card-t { font-size: 12.5px; font-weight: 600; fill: #F0F6FC; }
+      .card-s { font-size: 11px; font-weight: 400; fill: #939DB4; }
+      .pill-t { font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; }
+      .col-t { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; }
+      .col-m { font-size: 10.5px; font-weight: 500; fill: #8B949E; }
+      .chip-t { font-size: 11px; font-weight: 600; fill: #E6EDF3; }
+      .chip-s { font-size: 10px; font-weight: 400; fill: #8B949E; }
+      .line { fill: none; stroke: #485263; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+      .line-em { fill: none; stroke: #2EA876; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+      .line-bl { fill: none; stroke: #5A7AF0; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+      .line-am { fill: none; stroke: #D98A1A; stroke-width: 1.5; stroke-dasharray: 4 3; stroke-linecap: round; stroke-linejoin: round; }
+      .line-rd { fill: none; stroke: #D9555E; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#6E7B8F"/>
+    </marker>
+    <marker id="arr-em" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#3DDC97"/>
+    </marker>
+    <marker id="arr-bl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#6C8CFF"/>
+    </marker>
+    <marker id="arr-am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arr-rd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#F87171"/>
+    </marker>
+
+    <clipPath id="clip-c1"><rect x="28" y="114" width="312" height="408" rx="12"/></clipPath>
+    <clipPath id="clip-c2"><rect x="374" y="114" width="312" height="408" rx="12"/></clipPath>
+    <clipPath id="clip-c3"><rect x="720" y="114" width="312" height="408" rx="12"/></clipPath>
+  </defs>
+
+  <!-- Outer Dark Slate Canvas -->
+  <rect x="0.5" y="0.5" width="1059" height="675" rx="16" fill="#0D1117" stroke="#262C36" stroke-width="1"/>
+
+  <!-- Top Entry Node: AI Client -->
+  <rect x="296" y="22" width="468" height="50" rx="12" fill="#171C26" stroke="#DFBC72" stroke-width="1.4"/>
+  <text x="530" y="43" text-anchor="middle" class="f title">AI Client Request</text>
+  <text x="530" y="61" text-anchor="middle" class="f" font-size="11.5" fill="#DFBC72">MCP (stdio / HTTP) · REST API · CLI · Local Web UI</text>
+
+  <!-- Distribution Connectors from AI Client to 3 Columns -->
+  <path class="line" d="M530,72 L530,92"/>
+  <path class="line" d="M184,92 L876,92"/>
+  <path class="line-em" d="M184,92 L184,111" marker-end="url(#arr-em)"/>
+  <path class="line-bl" d="M530,92 L530,111" marker-end="url(#arr-bl)"/>
+  <path class="line-rd" d="M876,92 L876,111" marker-end="url(#arr-rd)"/>
+
+  <!-- ==================== COLUMN 1: ENTER (memory_save) ==================== -->
+  <g>
+    <rect x="28" y="114" width="312" height="408" rx="12" fill="#12171F" stroke="#242C38" stroke-width="1"/>
+    <g clip-path="url(#clip-c1)">
+      <rect x="28" y="114" width="312" height="36" fill="#11241E"/>
+      <line x1="28" y1="150" x2="340" y2="150" stroke="#1E3D32" stroke-width="1"/>
+    </g>
+    <circle cx="46" cy="132" r="4" fill="#3DDC97"/>
+    <text x="57" y="136" class="f col-t" fill="#5CE8AE">1. ENTER</text>
+    <text x="324" y="136" text-anchor="end" class="m col-m">memory_save</text>
+
+    <!-- Guard box -->
+    <rect x="46" y="164" width="276" height="58" rx="8" fill="#161C26" stroke="#2D3645" stroke-width="1"/>
+    <text x="184" y="184" text-anchor="middle" class="f card-t">Safety &amp; Dedup Gates</text>
+    <text x="184" y="200" text-anchor="middle" class="f card-s">Privacy Mode · Client ACL · Secret Guard</text>
+    <text x="184" y="214" text-anchor="middle" class="f card-s">Returns existing record on exact duplicate</text>
+
+    <path class="line" d="M184,222 L184,241" marker-end="url(#arr-gray)"/>
+
+    <!-- Decision box -->
+    <rect x="46" y="244" width="276" height="50" rx="8" fill="#1A2130" stroke="#425066" stroke-width="1.2"/>
+    <text x="184" y="265" text-anchor="middle" class="f card-t">Trusted client &amp; explicit fact?</text>
+    <text x="184" y="282" text-anchor="middle" class="f card-s">Owner or auto-approve + user-confirmed</text>
+
+    <!-- Split lines to NO / YES pills -->
+    <path class="line" d="M184,294 L184,307"/>
+    <path class="line" d="M118,307 L258,307"/>
+    <path class="line" d="M118,307 L118,318"/>
+    <path class="line-em" d="M258,307 L258,318"/>
+
+    <!-- NO Pill -->
+    <rect x="91" y="318" width="54" height="22" rx="11" fill="#2A2010" stroke="#B87414" stroke-width="1.2"/>
+    <text x="118" y="333" text-anchor="middle" class="f pill-t" fill="#FBBF24">NO</text>
+
+    <!-- YES Pill -->
+    <rect x="231" y="318" width="54" height="22" rx="11" fill="#102920" stroke="#24855E" stroke-width="1.2"/>
+    <text x="258" y="333" text-anchor="middle" class="f pill-t" fill="#5CE8AE">YES</text>
+
+    <!-- NO path -> Pending Approval -->
+    <path class="line-am" d="M118,340 L118,358" marker-end="url(#arr-am)"/>
+    <rect x="46" y="361" width="144" height="56" rx="8" fill="#1F1A12" stroke="#7A5316" stroke-width="1.1"/>
+    <text x="118" y="381" text-anchor="middle" class="f card-t" fill="#FDE68A">Pending Approval</text>
+    <text x="118" y="397" text-anchor="middle" class="f card-s">Hidden from search</text>
+    <text x="118" y="410" text-anchor="middle" class="f card-s">until you review it</text>
+
+    <!-- Owner approves pill -->
+    <path class="line-am" d="M118,417 L118,429"/>
+    <rect x="65" y="429" width="106" height="20" rx="10" fill="#1D222D" stroke="#637085" stroke-width="1"/>
+    <text x="118" y="442.5" text-anchor="middle" class="f" font-size="10" font-weight="600" fill="#D0D7E2">Owner approves</text>
+    <path class="line-em" d="M118,449 L118,461" marker-end="url(#arr-em)"/>
+
+    <!-- YES path -> straight down to Activate & Index -->
+    <path class="line-em" d="M258,340 L258,461" marker-end="url(#arr-em)"/>
+
+    <!-- Activate & Index box -->
+    <rect x="46" y="464" width="276" height="44" rx="8" fill="#11241E" stroke="#24855E" stroke-width="1.2"/>
+    <text x="184" y="483" text-anchor="middle" class="f card-t" fill="#7BF0BE">Activate &amp; Index</text>
+    <text x="184" y="499" text-anchor="middle" class="f card-s">Write v1 · index FTS5 + vectors · sync mirror</text>
+  </g>
+
+  <!-- ==================== COLUMN 2: UPDATE (memory_update) ==================== -->
+  <g>
+    <rect x="374" y="114" width="312" height="408" rx="12" fill="#12171F" stroke="#242C38" stroke-width="1"/>
+    <g clip-path="url(#clip-c2)">
+      <rect x="374" y="114" width="312" height="36" fill="#141C33"/>
+      <line x1="374" y1="150" x2="686" y2="150" stroke="#24335C" stroke-width="1"/>
+    </g>
+    <circle cx="392" cy="132" r="4" fill="#6C8CFF"/>
+    <text x="403" y="136" class="f col-t" fill="#9BB3FF">2. UPDATE</text>
+    <text x="670" y="136" text-anchor="end" class="m col-m">memory_update</text>
+
+    <!-- Guard box -->
+    <rect x="392" y="164" width="276" height="58" rx="8" fill="#161C26" stroke="#2D3645" stroke-width="1"/>
+    <text x="530" y="184" text-anchor="middle" class="f card-t">Safety Gates</text>
+    <text x="530" y="200" text-anchor="middle" class="f card-s">Privacy Mode · Client ACL · Secret Guard</text>
+    <text x="530" y="214" text-anchor="middle" class="f card-s">Scans both new content &amp; update reason</text>
+
+    <path class="line" d="M530,222 L530,241" marker-end="url(#arr-gray)"/>
+
+    <!-- Decision box -->
+    <rect x="392" y="244" width="276" height="50" rx="8" fill="#1A2130" stroke="#425066" stroke-width="1.2"/>
+    <text x="530" y="265" text-anchor="middle" class="f card-t">Version matches expected_version?</text>
+    <text x="530" y="282" text-anchor="middle" class="f card-s">Optimistic lock inside SQLite transaction</text>
+
+    <!-- Split lines to NO / YES pills -->
+    <path class="line" d="M530,294 L530,307"/>
+    <path class="line" d="M460,307 L602,307"/>
+    <path class="line-rd" d="M460,307 L460,318"/>
+    <path class="line-em" d="M602,307 L602,318"/>
+
+    <!-- NO Pill (Red for Conflict) -->
+    <rect x="433" y="318" width="54" height="22" rx="11" fill="#2B1518" stroke="#A6343D" stroke-width="1.2"/>
+    <text x="460" y="333" text-anchor="middle" class="f pill-t" fill="#FCA5A5">NO</text>
+
+    <!-- YES Pill -->
+    <rect x="575" y="318" width="54" height="22" rx="11" fill="#102920" stroke="#24855E" stroke-width="1.2"/>
+    <text x="602" y="333" text-anchor="middle" class="f pill-t" fill="#5CE8AE">YES</text>
+
+    <!-- NO path -> Version Conflict (stops cleanly) -->
+    <path class="line-rd" d="M460,340 L460,360" marker-end="url(#arr-rd)"/>
+    <rect x="392" y="363" width="136" height="72" rx="8" fill="#221417" stroke="#7A2A31" stroke-width="1.1"/>
+    <text x="460" y="384" text-anchor="middle" class="f card-t" fill="#FCA5A5">Version Conflict</text>
+    <text x="460" y="401" text-anchor="middle" class="f card-s">Rejected safely;</text>
+    <text x="460" y="415" text-anchor="middle" class="f card-s">no silent overwrites</text>
+    <text x="460" y="428" text-anchor="middle" class="f" font-size="10" fill="#D4747C">Reload &amp; retry</text>
+
+    <!-- YES path -> Versioned Update -->
+    <path class="line-bl" d="M602,340 L602,360" marker-end="url(#arr-bl)"/>
+    <rect x="536" y="363" width="132" height="72" rx="8" fill="#151E36" stroke="#365199" stroke-width="1.2"/>
+    <text x="602" y="384" text-anchor="middle" class="f card-t" fill="#A9BEFF">Save History</text>
+    <text x="602" y="401" text-anchor="middle" class="f card-s">Bumps version + 1</text>
+    <text x="602" y="415" text-anchor="middle" class="f card-s">Archives old text</text>
+    <text x="602" y="428" text-anchor="middle" class="m" font-size="9.5" fill="#7C96E8">memory_versions</text>
+
+    <path class="line-bl" d="M602,435 L602,461" marker-end="url(#arr-bl)"/>
+
+    <!-- Re-index & Sync box -->
+    <rect x="536" y="464" width="132" height="44" rx="8" fill="#151E36" stroke="#365199" stroke-width="1.2"/>
+    <text x="602" y="483" text-anchor="middle" class="f card-t" fill="#A9BEFF">Re-index &amp; Sync</text>
+    <text x="602" y="499" text-anchor="middle" class="f card-s">FTS5 · vectors · mirror</text>
+  </g>
+
+  <!-- ==================== COLUMN 3: DELETE (memory_forget_request) ==================== -->
+  <g>
+    <rect x="720" y="114" width="312" height="408" rx="12" fill="#12171F" stroke="#242C38" stroke-width="1"/>
+    <g clip-path="url(#clip-c3)">
+      <rect x="720" y="114" width="312" height="36" fill="#261519"/>
+      <line x1="720" y1="150" x2="1032" y2="150" stroke="#4D252C" stroke-width="1"/>
+    </g>
+    <circle cx="738" cy="132" r="4" fill="#F87171"/>
+    <text x="749" y="136" class="f col-t" fill="#FCA5A5">3. DELETE</text>
+    <text x="1016" y="136" text-anchor="end" class="m col-m">memory_forget_request</text>
+
+    <!-- Guard box -->
+    <rect x="738" y="164" width="276" height="58" rx="8" fill="#161C26" stroke="#2D3645" stroke-width="1"/>
+    <text x="876" y="184" text-anchor="middle" class="f card-t">Safety Gates</text>
+    <text x="876" y="200" text-anchor="middle" class="f card-s">Privacy Mode · Client ACL · Secret Guard</text>
+    <text x="876" y="214" text-anchor="middle" class="f card-s">Verifies category &amp; visibility access</text>
+
+    <path class="line" d="M876,222 L876,241" marker-end="url(#arr-gray)"/>
+
+    <!-- Decision box -->
+    <rect x="738" y="244" width="276" height="50" rx="8" fill="#1A2130" stroke="#425066" stroke-width="1.2"/>
+    <text x="876" y="265" text-anchor="middle" class="f card-t">Owner or can_delete client?</text>
+    <text x="876" y="282" text-anchor="middle" class="f card-s">Checks client deletion permission</text>
+
+    <!-- Split lines to NO / YES pills -->
+    <path class="line" d="M876,294 L876,307"/>
+    <path class="line" d="M810,307 L950,307"/>
+    <path class="line" d="M810,307 L810,318"/>
+    <path class="line-em" d="M950,307 L950,318"/>
+
+    <!-- NO Pill -->
+    <rect x="783" y="318" width="54" height="22" rx="11" fill="#2A2010" stroke="#B87414" stroke-width="1.2"/>
+    <text x="810" y="333" text-anchor="middle" class="f pill-t" fill="#FBBF24">NO</text>
+
+    <!-- YES Pill -->
+    <rect x="923" y="318" width="54" height="22" rx="11" fill="#102920" stroke="#24855E" stroke-width="1.2"/>
+    <text x="950" y="333" text-anchor="middle" class="f pill-t" fill="#5CE8AE">YES</text>
+
+    <!-- NO path -> Pending Forget Queue -->
+    <path class="line-am" d="M810,340 L810,358" marker-end="url(#arr-am)"/>
+    <rect x="738" y="361" width="144" height="56" rx="8" fill="#1F1A12" stroke="#7A5316" stroke-width="1.1"/>
+    <text x="810" y="381" text-anchor="middle" class="f card-t" fill="#FDE68A">Forget Queue</text>
+    <text x="810" y="397" text-anchor="middle" class="f card-s">Waits for owner</text>
+    <text x="810" y="410" text-anchor="middle" class="f card-s">approval in Web UI</text>
+
+    <!-- Owner approves pill -->
+    <path class="line-am" d="M810,417 L810,429"/>
+    <rect x="757" y="429" width="106" height="20" rx="10" fill="#1D222D" stroke="#637085" stroke-width="1"/>
+    <text x="810" y="442.5" text-anchor="middle" class="f" font-size="10" font-weight="600" fill="#D0D7E2">Owner approves</text>
+    <path class="line-rd" d="M810,449 L810,461" marker-end="url(#arr-rd)"/>
+
+    <!-- YES path -> straight down to Cascading Scrub -->
+    <path class="line-rd" d="M950,340 L950,461" marker-end="url(#arr-rd)"/>
+
+    <!-- Cascading Scrub box -->
+    <rect x="738" y="464" width="276" height="44" rx="8" fill="#261519" stroke="#A6343D" stroke-width="1.2"/>
+    <text x="876" y="483" text-anchor="middle" class="f card-t" fill="#FCA5A5">Cascading Scrub</text>
+    <text x="876" y="499" text-anchor="middle" class="f card-s">Erase row, history, FTS5, vectors &amp; audit text</text>
+  </g>
+
+  <!-- Connectors into Bottom Local Storage Bar -->
+  <path class="line-em" d="M184,508 L184,573" marker-end="url(#arr-em)"/>
+  <path class="line-bl" d="M602,508 L602,573" marker-end="url(#arr-bl)"/>
+  <path class="line-rd" d="M876,508 L876,573" marker-end="url(#arr-rd)"/>
+
+  <!-- Clean boxed labels floating in the gap above Local Storage -->
+  <rect x="136" y="537" width="96" height="20" rx="10" fill="#102920" stroke="#24855E" stroke-width="1.1"/>
+  <text x="184" y="550.5" text-anchor="middle" class="f" font-size="10" font-weight="600" fill="#7BF0BE">Insert &amp; sync</text>
+
+  <rect x="554" y="537" width="96" height="20" rx="10" fill="#151E36" stroke="#365199" stroke-width="1.1"/>
+  <text x="602" y="550.5" text-anchor="middle" class="f" font-size="10" font-weight="600" fill="#A9BEFF">Update &amp; sync</text>
+
+  <rect x="822" y="537" width="108" height="20" rx="10" fill="#261519" stroke="#A6343D" stroke-width="1.1"/>
+  <text x="876" y="550.5" text-anchor="middle" class="f" font-size="10" font-weight="600" fill="#FCA5A5">Scrub &amp; re-sync</text>
+
+  <!-- ==================== BOTTOM BAR: LOCAL STORAGE ==================== -->
+  <rect x="28" y="576" width="1004" height="78" rx="12" fill="#141A23" stroke="#DFBC72" stroke-width="1.3"/>
+  <text x="46" y="598" class="f title" fill="#DFBC72">Local Storage</text>
+  <text x="152" y="598" class="m" font-size="11.5" fill="#939DB4">~/.mnemosyne/  (100% local · permissions 0700 / 0600)</text>
+
+  <!-- 4 Storage Component Chips -->
+  <rect x="46" y="608" width="226" height="34" rx="7" fill="#1B222E" stroke="#2E3747" stroke-width="1"/>
+  <text x="58" y="623" class="f chip-t">SQLite WAL Database</text>
+  <text x="58" y="636" class="m chip-s">mnemosyne.db · versions · ACLs</text>
+
+  <rect x="288" y="608" width="226" height="34" rx="7" fill="#1B222E" stroke="#2E3747" stroke-width="1"/>
+  <text x="300" y="623" class="f chip-t">FTS5 Full-Text Index</text>
+  <text x="300" y="636" class="f chip-s">Instant local keyword search</text>
+
+  <rect x="530" y="608" width="226" height="34" rx="7" fill="#1B222E" stroke="#2E3747" stroke-width="1"/>
+  <text x="542" y="623" class="f chip-t">Optional Ollama Vectors</text>
+  <text x="542" y="636" class="f chip-s">Local bge-m3 hybrid RRF search</text>
+
+  <rect x="772" y="608" width="242" height="34" rx="7" fill="#1B222E" stroke="#2E3747" stroke-width="1"/>
+  <text x="784" y="623" class="f chip-t">Auto-Synced Markdown Mirror</text>
+  <text x="784" y="636" class="m chip-s">exports/ (shared records only)</text>
+</svg>
