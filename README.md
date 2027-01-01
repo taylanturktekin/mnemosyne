@@ -17,7 +17,7 @@
 
 ---
 
-Mnemosyne is a single Rust binary backed by SQLite that gives every AI tool you use — Claude Desktop, Claude Code, Cursor, Codex, local LLMs, and your own scripts — one shared, private, owner-controlled memory. No cloud lock-in, no subscriptions, and your data never leaves your machine.
+Mnemosyne is a single Rust binary backed by SQLite that gives every AI tool you use — Claude Desktop, Claude Code, Cursor, Codex, Antigravity / Agy CLI, Hermes Agent, local LLMs, and your own scripts — one shared, private, owner-controlled memory. No cloud lock-in, no subscriptions, and your data never leaves your machine.
 
 <p align="center">
   <img src="assets/dashboard.png" alt="Mnemosyne local web dashboard" width="100%" />
@@ -91,7 +91,7 @@ mnemosyne reindex
 
 ## Connect Your First AI Client (MCP)
 
-Add Mnemosyne as an MCP server in Claude Desktop, Claude Code, Cursor, Codex, or any MCP-compatible client:
+Add Mnemosyne as an MCP server in Claude Desktop, Claude Code, Cursor, Codex, Antigravity / Agy CLI, Hermes Agent, or any MCP-compatible client:
 
 ```json
 {

@@ -33,7 +33,7 @@ Mnemosyne is a local-first, model-agnostic personal memory server designed aroun
 ```mermaid
 flowchart LR
     subgraph Clients["Connected AI Tools & Interfaces"]
-        MCP["MCP Agents<br/>(Claude · Cursor · Codex)"]
+        MCP["MCP Agents<br/>(Claude · Cursor · Codex · Antigravity · Hermes)"]
         REST["Apps & Scripts<br/>(REST /v1/*)"]
         UI["Owner Web UI<br/>(127.0.0.1:7749)"]
         MD_CLIENT["File-Only Models"]

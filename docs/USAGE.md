@@ -31,7 +31,7 @@ mnemosyne token create claude-code \
   --auto-approve-explicit
 ```
 
-Point your MCP client (Claude Desktop, Claude Code, Cursor, Codex, etc.) to:
+Point your MCP client (Claude Desktop, Claude Code, Cursor, Codex, Antigravity / Agy CLI, etc.) to:
 
 ```json
 {
@@ -42,6 +42,15 @@ Point your MCP client (Claude Desktop, Claude Code, Cursor, Codex, etc.) to:
     }
   }
 }
+```
+
+For **Hermes Agent** (`~/.hermes/config.yaml`):
+
+```yaml
+mcp_servers:
+  mnemosyne:
+    command: /path/to/mnemosyne
+    args: ["mcp", "--client", "hermes"]
 ```
 
 > Tip: Use `which mnemosyne` to get the exact absolute path (often `~/.cargo/bin/mnemosyne`).
