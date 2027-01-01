@@ -28,7 +28,48 @@ Mnemosyne is a local-first, model-agnostic personal memory server designed aroun
 
 ---
 
-## 2. Repository Layout
+## 2. System Topology & Retrieval Flow
+
+```mermaid
+flowchart LR
+    subgraph Clients["Connected AI Tools & Interfaces"]
+        MCP["MCP Agents<br/>(Claude · Cursor · Codex)"]
+        REST["Apps & Scripts<br/>(REST /v1/*)"]
+        UI["Owner Web UI<br/>(127.0.0.1:7749)"]
+        MD_CLIENT["File-Only Models"]
+    end
+
+    subgraph Server["mnemosyne (Single Rust Binary)"]
+        AUTH["Bearer Token + Category ACL<br/>+ Privacy Mode + Secret Guard"]
+        GOV["Governance Engine<br/>Approvals · Optimistic Lock · Scrub"]
+        SEARCH["Hybrid Search<br/>FTS5 + Vector RRF + Token Cap"]
+    end
+
+    subgraph Local["~/.mnemosyne/ (Local Disk, 0700/0600)"]
+        DB[("mnemosyne.db<br/>SQLite WAL + FTS5 + Vectors")]
+        MIRROR["exports/<br/>Markdown Mirror (shared only)"]
+        BKP["backups/<br/>Verified .db.gz Snapshots"]
+    end
+
+    OLLAMA["Optional Local Ollama<br/>(bge-m3 embeddings)"]
+
+    MCP <-->|"stdio / HTTP /mcp"| AUTH
+    REST <-->|"HTTP JSON"| AUTH
+    UI <-->|"Loopback + CSRF Token"| AUTH
+    AUTH --> GOV
+    AUTH --> SEARCH
+    GOV <--> DB
+    GOV -->|"sync shared records"| MIRROR
+    SEARCH <--> DB
+    SEARCH -.->|"fallback to FTS5 if offline"| OLLAMA
+    GOV -.->|"embed on save/update"| OLLAMA
+    DB -->|"daily / manual backup"| BKP
+    MD_CLIENT -->|"read-only"| MIRROR
+```
+
+---
+
+## 3. Repository Layout
 
 ```text
 mnemosyne/
@@ -64,7 +105,7 @@ mnemosyne/
       ui.rs                # Embedded single-page local governance Web UI
 ```
 
-## 3. Data Directory Layout (`~/.mnemosyne/`)
+## 4. Data Directory Layout (`~/.mnemosyne/`)
 
 ```text
 ~/.mnemosyne/
@@ -81,7 +122,7 @@ mnemosyne/
 
 ---
 
-## 4. Security Model
+## 5. Security Model
 
 - **Localhost-only by default:** Binds exclusively to `127.0.0.1:7749`.
 - **Loopback + CSRF hardening for Web UI:** Permissive CORS is disabled. Every `/admin/*` endpoint validates loopback `Host`/`Origin` headers and requires either the per-boot `X-Mnemosyne-Admin` token (injected into served HTML) or an owner-role Bearer token.
@@ -91,7 +132,7 @@ mnemosyne/
 
 ---
 
-## 5. Protocol Operations
+## 6. Protocol Operations
 
 ### Standard v0.1.0 Operations (11)
 1. `memory_status`

@@ -44,6 +44,46 @@ Mnemosyne flips that around: **you own the memory server**, and AI tools connect
 
 ---
 
+## How It Works
+
+Every write, update, and deletion passes through local governance gates before touching your database or Markdown exports:
+
+```mermaid
+flowchart TD
+    AI["AI Client (MCP · REST · CLI · Web UI)"]
+
+    AI -->|"1. Save"| S1["Privacy Mode & ACL Check"]
+    S1 --> S2["Secret Guard & Deduplication"]
+    S2 --> S3{"Trusted client &<br/>explicit fact?"}
+    S3 -->|"No (inferred / untrusted)"| S_Q["Pending Approval Queue<br/>(hidden until you approve)"]
+    S_Q -->|"You approve"| STORE
+    S3 -->|"Yes"| STORE
+
+    AI -->|"2. Update"| U1["Privacy Mode, ACL & Secret Guard"]
+    U1 --> U2{"Version matches<br/>expected_version?"}
+    U2 -->|"No"| U_ERR["Rejected: Version Conflict<br/>(prevents silent overwrites)"]
+    U2 -->|"Yes"| U3["Bump version + save<br/>history in memory_versions"]
+    U3 --> STORE
+
+    AI -->|"3. Delete"| D1["Privacy Mode & ACL Check"]
+    D1 --> D2{"Owner or<br/>can_delete?"}
+    D2 -->|"No"| D_Q["Pending Forget Queue<br/>(waits for your approval)"]
+    D_Q -->|"You approve"| SCRUB
+    D2 -->|"Yes"| SCRUB["Cascading Scrub<br/>erase record, history, FTS5,<br/>vectors, relations & log text"]
+
+    STORE[("Local Storage (~/.mnemosyne)<br/>SQLite WAL · FTS5 · Optional Ollama Vectors<br/>Auto-Synced Markdown Mirror")]
+    SCRUB -->|"Remove & re-sync"| STORE
+```
+
+| Action | What happens under the hood |
+| --- | --- |
+| **Enter** (`memory_save`) | Checks Privacy Mode, client ACL, and the Secret Guard, and skips exact duplicates. Trusted explicit facts become active right away; AI inferences or untrusted clients wait in **Approvals** until you review them. |
+| **Update** (`memory_update`) | Requires `expected_version` (optimistic locking) so two agents cannot silently overwrite each other. Snapshots the previous text into version history, then updates SQLite, FTS5, embeddings, and Markdown exports. |
+| **Delete** (`memory_forget_request`) | Owner or `can_delete` clients trigger a **cascading scrub** across memories, version history, FTS5, vectors, relations, audit payloads, and Markdown exports. Other clients queue a forget request for your approval. |
+| **Read** (`memory_search` / `memory_get`) | Enforces client ACL and visibility, runs hybrid FTS5 + optional Ollama `bge-m3` RRF search under a token budget, labels results as non-executable data, and records passive bot hit counts without biasing ranking. |
+
+---
+
 ## 2-Minute Quickstart
 
 ```bash
