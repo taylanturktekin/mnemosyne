@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="96 80 320 352" width="320" height="352" role="img" aria-label="Mnemosyne mark">
+  <g fill="none" stroke="#DFBC72" stroke-width="17" stroke-linecap="butt" stroke-linejoin="miter">
+    <path d="M 128 400 L 170 400 L 170 368 L 136 368 L 136 328 L 188 328 L 188 288 L 136 288 L 136 230 A 120 120 0 0 1 376 230 L 376 288 L 324 288 L 324 328 L 376 328 L 376 368 L 342 368 L 342 400 L 384 400"/>
+    <path d="M 170 264 L 170 230 A 86 86 0 0 1 342 230 L 342 264"/>
+  </g>
+  <path fill="#DFBC72" d="M 256 214 Q 261 251 298 256 Q 261 261 256 298 Q 251 261 214 256 Q 251 251 256 214 Z"/>
+</svg>

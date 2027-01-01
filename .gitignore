@@ -1,0 +1,10 @@
+/target
+**/*.rs.bk
+.DS_Store
+*.db
+*.db-wal
+*.db-shm
+*.db.gz
+HANDOFF*.md
+project-memory-findings*.md
+.env
